@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: sans-serif; display: flex; gap: 20px; justify-content: center; padding: 50px; background: #f4f4f4; }
+        
+        .pricing-card {
+            width: 320px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 24px;
+            text-align: center; /* Centrage global */
+            transition: transform 0.3s;
+        }
+
+        .pricing-card:hover { transform: translateY(-5px); }
+
+        .title { font-size: 24px; font-weight: bold; margin-bottom: 10px; color: #333; }
+
+        .price { font-size: 28px; color: #2ecc71; font-weight: bold; margin-bottom: 20px; }
+
+        .features { list-style: none; padding: 0; margin-bottom: 25px; text-align: left; }
+
+        .features li { padding: 10px 0; border-bottom: 1px solid #eee; color: #666; }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            width: 100%; /* Bouton pleine largeur */
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .btn:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+
+<div id="pricing-container" style="display: flex; gap: 20px;"></div>
+
+<script>
+    // Le Composant Personnalisable
+    function createPricingCard(title, price, features) {
+        const container = document.getElementById('pricing-container');
+        
+        const cardHtml = `
+            <div class="pricing-card">
+                <h2 class="title">${title}</h2>
+                <p class="price">${price}</p>
+                <ul class="features">
+                    ${features.map(f => `<li>✓ ${f}</li>`).join('')}
+                </ul>
+                <button class="btn">Démarrer l'essai</button>
+            </div>
+        `;
+        
+        container.innerHTML += cardHtml;
+    }
+
+    // Test du composant avec différentes données
+    createPricingCard("Basique", "9,99 $/mois", ["1 Go stockage", "Support email"]);
+    createPricingCard("Pro", "29,99 $/mois", ["50 Go stockage", "Support 24/7", "Accès API"]);
+</script>
+
+</body>
+</html>
